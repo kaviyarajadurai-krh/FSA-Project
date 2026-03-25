@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <title>Dashboard | EventSync</title>
+</head>
+<body>
+    <div class="dashboard-grid">
+        <aside>
+            <div class="logo" style="font-weight: 800;">⚡ EventSync</div>
+            <div class="sidebar-links">
+                <a href="#" class="active">Overview</a>
+                <a href="#" id="my-events-btn">My Events</a>
+                <a href="#" id="analytics-btn">Analytics</a>
+                <a href="#" id="logout-btn" style="color: #ef4444; margin-top: 20px;">Logout</a>
+            </div>
+        </aside>
+        <main>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h1>Welcome, <span id="user-display">Developer</span></h1>
+                <button id="new-event-btn" class="btn-primary">+ New Event</button>
+            </div>
+            <div class="stats-row">
+                <div class="stat-box"><p>Active Syncs</p><h2>12</h2></div>
+                <div class="stat-box"><p>Live Users</p><h2 id="live-count">1</h2></div>
+                <div class="stat-box"><p>Latency</p><h2>24ms</h2></div>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+                <div id="activity-feed" style="background: white; border: 1px solid var(--border); border-radius: 12px; height: 350px; padding: 15px; overflow-y: auto;"></div>
+                <div style="background: white; border: 1px solid var(--border); border-radius: 12px; height: 350px; display: flex; flex-direction: column;">
+                    <div id="chat-window" style="flex-grow: 1; padding: 15px; overflow-y: auto;"></div>
+                    <div style="padding: 10px; border-top: 1px solid var(--border); display: flex; gap: 8px;">
+                        <input type="text" id="chat-input" placeholder="Message..." style="flex-grow: 1; padding: 10px; border: 1px solid var(--border); border-radius: 8px;">
+                        <button id="send-btn" class="btn-primary" style="padding: 10px 15px;">Send</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
